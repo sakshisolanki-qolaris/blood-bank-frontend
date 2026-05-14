@@ -1,6 +1,13 @@
-import { createContext, useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import api from '../api/axios';
+import {
+  createContext,
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+} from "react";
+import PropTypes from "prop-types"; // Imported PropTypes
+import { useNavigate } from "react-router-dom";
+import api from "../api/axios";
 
 export const AuthContext = createContext();
 
@@ -12,12 +19,15 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await api.get('/auth/me');
+        const response = await api.get("/auth/me");
         setUser(response.data.user);
-        localStorage.setItem('user', JSON.stringify(response.data.user));
+        localStorage.setItem("user", JSON.stringify(response.data.user));
       } catch (error) {
-        console.log("No active session");
-        localStorage.removeItem('user');
+        console.warn(
+          "No active session:",
+          error?.message || "Verification failed",
+        );
+        localStorage.removeItem("user");
         setUser(null);
       } finally {
         setLoading(false);
@@ -26,35 +36,57 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, []);
 
-  const login = async (phoneNumber, password) => {
-    try {
-      const response = await api.post('/auth/login-admin', { phoneNumber, password });
-      
-      const { user } = response.data;
-      localStorage.setItem('user', JSON.stringify(user));
-      setUser(user);
-      navigate('/search');
-    } catch (error) {
-      console.error("Login failed:", error.response?.data?.message || error.message);
-      throw error;
-    }
-  };
+  const login = useCallback(
+    async (phoneNumber, password) => {
+      try {
+        const response = await api.post("/auth/login-admin", {
+          phoneNumber,
+          password,
+        });
 
-  const logout = async () => {
+        const { user: userData } = response.data;
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
+        navigate("/search");
+      } catch (error) {
+        console.error(
+          "Login failed:",
+          error.response?.data?.message || error.message,
+        );
+        throw error;
+      }
+    },
+    [navigate],
+  );
+
+  const logout = useCallback(async () => {
     try {
-      await api.post('/auth/logout');
+      await api.post("/auth/logout");
     } catch (error) {
-      console.error("Logout error:", error);
+      console.error(
+        "Logout error:",
+        error?.message || "Failed to terminate session",
+      );
     } finally {
-      localStorage.removeItem('user');
+      localStorage.removeItem("user");
       setUser(null);
-      navigate('/');
+      navigate("/");
     }
-  };
+  }, [navigate]);
+  const contextValue = useMemo(
+    () => ({
+      user,
+      loading,
+      login,
+      logout,
+    }),
+    [user, loading, login, logout],
+  );
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
+};
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };

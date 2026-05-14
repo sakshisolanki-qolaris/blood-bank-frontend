@@ -74,8 +74,10 @@ const SearchDashboard = () => {
         <form onSubmit={handleSearch} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
           
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-slate-500">Blood Group *</label>
+            {/* Added htmlFor attribute */}
+            <label htmlFor="bloodGroup" className="text-sm font-semibold text-slate-500">Blood Group *</label>
             <select 
+              id="bloodGroup" /* Added matching id */
               name="bloodGroup" 
               className="w-full p-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-rose-600 focus:ring-4 focus:ring-rose-600/10 transition-all"
               value={searchParams.bloodGroup} 
@@ -94,8 +96,10 @@ const SearchDashboard = () => {
           </div>
           
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-slate-500">City / Location</label>
+            {/* Added htmlFor attribute */}
+            <label htmlFor="city" className="text-sm font-semibold text-slate-500">City / Location</label>
             <input 
+              id="city" /* Added matching id */
               name="city" 
               className="w-full p-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-rose-600 focus:ring-4 focus:ring-rose-600/10 transition-all"
               placeholder="e.g. Raipur" 
@@ -105,8 +109,10 @@ const SearchDashboard = () => {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-slate-500">Minimum Age</label>
+            {/* Added htmlFor attribute */}
+            <label htmlFor="minAge" className="text-sm font-semibold text-slate-500">Minimum Age</label>
             <input 
+              id="minAge" /* Added matching id */
               name="minAge" 
               type="number" 
               className="w-full p-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-rose-600 focus:ring-4 focus:ring-rose-600/10 transition-all"
@@ -118,8 +124,10 @@ const SearchDashboard = () => {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-slate-500">Maximum Age</label>
+            {/* Added htmlFor attribute */}
+            <label htmlFor="maxAge" className="text-sm font-semibold text-slate-500">Maximum Age</label>
             <input 
+              id="maxAge" /* Added matching id */
               name="maxAge" 
               type="number" 
               className="w-full p-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-rose-600 focus:ring-4 focus:ring-rose-600/10 transition-all"

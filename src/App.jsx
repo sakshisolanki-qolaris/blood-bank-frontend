@@ -1,10 +1,15 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider, AuthContext } from './context/AuthContext';
-import { useContext } from 'react';
-import Login from './pages/Login';
-import SearchDashboard from './pages/SearchDashboard';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import { AuthProvider, AuthContext } from "./context/AuthContext";
+import { useContext } from "react";
+import PropTypes from "prop-types"; 
+import Login from "./pages/Login";
+import SearchDashboard from "./pages/SearchDashboard";
 
-// Wrapper to protect routes
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
 
@@ -18,17 +23,21 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
+ProtectedRoute.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
-      <Route 
-        path="/search" 
+      <Route
+        path="/search"
         element={
           <ProtectedRoute>
             <SearchDashboard />
           </ProtectedRoute>
-        } 
+        }
       />
     </Routes>
   );
